@@ -8,4 +8,10 @@ class Api::V1::EventsController < ApplicationController
 
     render :index
   end
+
+  def past
+    @events = Event.past.order(date: :desc)
+
+    render :index
+  end
 end

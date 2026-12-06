@@ -3,6 +3,7 @@ Rails.application.routes.draw do
     namespace :v1 do
       get "events/index"
       get "events/upcoming"
+      get "events/past"
     end
   end
   get "admin", to: "admin#index", as: :admin
