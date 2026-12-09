@@ -1,0 +1,25 @@
+<% content_for :title, "Мои коллекции — между" %>
+
+<main class="content-page">
+  <h1>Мои коллекции</h1>
+
+  <div class="content-filters">
+    <%= link_to "Создать коллекцию", new_collection_path %>
+    <%= link_to "В ленту", posts_path %>
+  </div>
+
+  <div class="content-grid">
+    <% @collections.each do |collection| %>
+      <article class="content-card">
+        <h2>
+          <%= link_to collection.title, collection_path(collection) %>
+        </h2>
+
+        <p><%= collection.description %></p>
+
+        <p>Публикаций: <%= collection.posts.accessible_by(current_ability, :read).count %></p>
+        <p>Мероприятий: <%= collection.events.count %></p>
+      </article>
+    <% end %>
+  </div>
+</main>

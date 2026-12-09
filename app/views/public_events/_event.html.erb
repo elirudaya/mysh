@@ -1,0 +1,51 @@
+<article class="feed-card">
+
+  <div class="event-card-status">
+    <span class="event-status">
+      <%= event.status_label %>
+    </span>
+  </div>
+
+  <% if event.image.attached? %>
+    <%= link_to event_path(event) do %>
+      <%= image_tag event.image,
+            class: "feed-card-image",
+            alt: event.title %>
+    <% end %>
+  <% end %>
+
+  <h2>
+    <%= link_to event.title, event_path(event) %>
+  </h2>
+
+  <p class="event-card-meta">
+    <%= event.city %>
+    ·
+    <%= event.date.strftime("%d.%m.%Y, %H:%M") %>
+  </p>
+
+  <% if event.address.present? %>
+    <p class="event-card-meta"><%= event.address %></p>
+  <% end %>
+
+  <p class="feed-card-description">
+    <%= truncate(event.description, length: 180) %>
+  </p>
+
+  <div class="feed-card-bottom">
+    <div class="feed-card-actions">
+
+      <% if can?(:update, event) %>
+        <%= link_to "Редактировать",
+              edit_event_path(event),
+              class: "feed-edit-link" %>
+      <% end %>
+
+      <% unless @my_events %>
+        <%= render "collections/save_to_collection",
+              collectable: event, from: "events" %>
+      <% end %>
+
+    </div>
+  </div>
+</article>

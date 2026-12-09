@@ -1,0 +1,52 @@
+<details class="collection-dropdown">
+  <% if %w[feed events event post].include?(from) && !admin_post_view? %>
+    <summary aria-label="Добавить в коллекцию"
+             title="Добавить в коллекцию">
+      <%= image_tag "bookmark.png",
+            class: "feed-bookmark-icon",
+            alt: "" %>
+    </summary>
+  <% else %>
+    <summary>Добавить в коллекцию</summary>
+  <% end %>
+
+  <div class="collection-options">
+    <% @collections.each do |collection| %>
+
+      <% item = collection.collection_items.find_by(collectable: collectable) %>
+
+      <% if item.present? %>
+
+        <%= button_to "✓ #{collection.title}",
+                      collection_item_path(item),
+                      method: :delete,
+                      params: {
+                        from: from,
+                        category: @category,
+                        period: @period,
+                        city: @city
+                      },
+                      class: "collection-option selected" %>
+
+      <% else %>
+
+        <%= button_to collection.title,
+                      collection_items_path,
+                      params: {
+                        collection_id: collection.id,
+                        collectable_id: collectable.id,
+                        collectable_type: collectable.class.name,
+                        from: from,
+                        category: @category,
+                        period: @period,
+                        city: @city
+                      },
+                      class: "collection-option" %>
+
+      <% end %>
+
+    <% end %>
+
+    <%= link_to "+ Создать коллекцию", new_collection_path %>
+  </div>
+</details>

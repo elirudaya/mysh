@@ -1,0 +1,35 @@
+<%= form_with model: collection, class: "admin-post-form" do |form| %>
+
+  <% if collection.errors.any? %>
+    <div class="admin-form-errors">
+      <ul>
+        <% collection.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="admin-form-field">
+    <%= form.label :title, "Название коллекции" %>
+    <%= form.text_field :title,
+                        placeholder: "Например, поездка в Минск",
+                        required: true %>
+  </div>
+
+  <div class="admin-form-field">
+    <%= form.label :description, "Описание" %>
+    <%= form.text_area :description,
+                       placeholder: "О чём эта коллекция?",
+                       rows: 4 %>
+  </div>
+
+  <div class="admin-form-actions">
+    <%= form.submit "Сохранить",
+                    class: "admin-save-button" %>
+
+    <%= link_to "Отмена",
+                collections_path,
+                class: "admin-back-button" %>
+  </div>
+<% end %>

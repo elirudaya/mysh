@@ -1,0 +1,9 @@
+<% if post.category_list.any? %>
+  <div class="category-chips">
+    <% post.category_list.each do |category| %>
+      <%= link_to category,
+            @my_posts ? mine_posts_path(category: category) : posts_path(category: category),
+            class: "category-chip" %>
+    <% end %>
+  </div>
+<% end %>

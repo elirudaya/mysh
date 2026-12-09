@@ -1,70 +1,196 @@
-<main>
-  <h1>Профиль</h1>
+<% content_for :title, "#{@profile.name.presence || 'Профиль'} — между" %>
 
-  <section>
-    <h2>О себе</h2>
+<% own_profile = user_signed_in? && current_user == @profile.user %>
 
-    <p>
-      <strong>Имя:</strong>
-      <%= @profile.name || "Не указано" %>
-    </p>
+<main class="profile-view">
+  <section class="profile-hero">
+    <div class="profile-inner profile-hero-inner">
 
-    <p>
-      <strong>Возраст:</strong>
-      <%= @profile.age || "Не указан" %>
-    </p>
+      <div class="profile-avatar">
+        <%= @profile.name.to_s.split.first(2).map { |part| part[0] }.join.upcase.presence || "П" %>
+      </div>
 
-    <p>
-      <strong>Откуда:</strong>
-      <%= [@profile.origin_city, @profile.origin_country]
-            .reject(&:blank?).join(", ").presence || "Не указано" %>
-    </p>
+      <div class="profile-heading">
+        <h1><%= @profile.name.presence || "Пользователь" %></h1>
 
-    <p>
-      <strong>Сейчас проживает:</strong>
-      <%= [@profile.current_city, @profile.current_country]
-            .reject(&:blank?).join(", ").presence || "Не указано" %>
-    </p>
-
-    <p>
-      <strong>Соцсети:</strong>
-      <%= @profile.social.presence || "Не указаны" %>
-    </p>
-  </section>
-
-  <section>
-    <h2>Посты</h2>
-
-    <% if @posts.any? %>
-      <% @posts.each do |post| %>
-        <p>
-          <%= link_to post.title, post_path(post) %>
+        <p class="profile-location">
+          <%= [@profile.current_city, @profile.current_country]
+                .reject(&:blank?).join(", ").presence || "Город не указан" %>
         </p>
+
+        <div class="profile-stats">
+          <span>Публикаций: <%= @posts.size %></span>
+          <span>В сообществе с <%= @profile.user.created_at.strftime("%m.%Y") %></span>
+        </div>
+      </div>
+
+      <% if own_profile %>
+        <div class="profile-hero-actions">
+          <%= link_to "Редактировать аккаунт",
+                edit_user_registration_path,
+                class: "profile-edit-button" %>
+        </div>
       <% end %>
-    <% else %>
-      <p>Пока нет постов</p>
-    <% end %>
+
+    </div>
   </section>
 
-  <nav>
-    <% if user_signed_in? && current_user == @profile.user %>
-      <%= link_to "Редактировать профиль",
-            edit_profile_path(@profile) %>
-      |
-    <% end %>  
+  <nav class="profile-navigation">
+    <div class="profile-inner profile-navigation-inner">
 
-    <% if user_signed_in? &&
-          current_user.admin? &&
-          params[:from] == "admin" %>
+      <%= link_to own_profile ? "Мой профиль" : "Профиль",
+            profile_path(@profile),
+            class: ("profile-nav-active" unless @show_collections) %>
 
-      <%= link_to "Назад к пользователям",
-            admin_users_path %>
+      <% if own_profile %>
+        <%= link_to "Мои коллекции",
+              profile_path(@profile, tab: "collections"),
+              class: ("profile-nav-active" if @show_collections) %>
+      <% end %>
 
-    <% else %>
+      <% if user_signed_in? &&
+            current_user.admin? &&
+            params[:from] == "admin" %>
 
-      <%= link_to "Назад к сайту",
-            home_path %>
+        <%= link_to "Назад к пользователям",
+              admin_users_path,
+              class: "profile-back-link" %>
 
-    <% end %>
+      <% end %>
+
+    </div>
   </nav>
+
+  <div class="profile-inner profile-content">
+
+    <aside class="profile-sidebar">
+      <section class="profile-info">
+        <h2>О себе</h2>
+
+        <dl>
+          <dt>Возраст</dt>
+          <dd><%= @profile.age || "Не указан" %></dd>
+
+          <dt>Откуда</dt>
+          <dd>
+            <%= [@profile.origin_city, @profile.origin_country]
+                  .reject(&:blank?).join(", ").presence || "Не указано" %>
+          </dd>
+
+          <dt>Сейчас проживает</dt>
+          <dd>
+            <%= [@profile.current_city, @profile.current_country]
+                  .reject(&:blank?).join(", ").presence || "Не указано" %>
+          </dd>
+
+          <dt>Социальные сети</dt>
+          <dd><%= @profile.social.presence || "Не указаны" %></dd>
+        </dl>
+
+        <% if own_profile %>
+          <%= link_to "Изменить данные →",
+                edit_profile_path(@profile),
+                class: "profile-text-link" %>
+        <% end %>
+      </section>
+
+      <% if own_profile %>
+      <% end %>
+    </aside>
+
+
+    <div class="profile-main">
+
+      <% if @show_collections %>
+
+        <section class="profile-posts">
+          <h2>Мои коллекции</h2>
+
+          <%= link_to "Создать коллекцию +",
+                new_collection_path,
+                class: "profile-text-link" %>
+
+          <div class="profile-post-list profile-collection-list">
+
+            <% @collections.each do |collection| %>
+
+              <%= link_to collection_path(collection),
+                    class: "profile-post" do %>
+
+                <div class="profile-post-content">
+                  <h3><%= collection.title %></h3>
+
+                  <% if collection.description.present? %>
+                    <p class="profile-post-description">
+                      <%= collection.description %>
+                    </p>
+                  <% end %>
+
+                  <p class="profile-post-date">
+                    Публикаций: <%= collection.posts.accessible_by(current_ability, :read).count %>
+                    ·
+                    Мероприятий: <%= collection.events.count %>
+                  </p>
+                </div>
+
+              <% end %>
+
+            <% end %>
+
+          </div>
+        </section>
+
+      <% else %>
+
+        <section class="profile-posts">
+          <h2><%= own_profile ? "Мои публикации" : "Публикации" %></h2>
+
+          <% if @posts.any? %>
+
+            <div class="profile-post-list">
+
+              <% @posts.each do |post| %>
+
+                <%= link_to post_path(post), class: "profile-post" do %>
+
+                  <div class="profile-post-content">
+
+                    <% if post.category_list.any? %>
+                      <p class="profile-post-category">
+                        <%= post.category_list.join(" · ") %>
+                      </p>
+                    <% end %>
+
+                    <h3><%= post.title %></h3>
+
+                    <p class="profile-post-description">
+                      <%= truncate(post.body, length: 180) %>
+                    </p>
+
+                    <p class="profile-post-date">
+                      <%= post.created_at.strftime("%d.%m.%Y") %>
+                    </p>
+
+                  </div>
+
+                <% end %>
+
+              <% end %>
+
+            </div>
+
+          <% else %>
+
+            <p class="profile-empty">Пока нет публикаций</p>
+
+          <% end %>
+        </section>
+
+        <% if own_profile %>
+          <%= render "invites/invites" %>
+        <% end %>
+
+      <% end %>
+
+    </div>
 </main>

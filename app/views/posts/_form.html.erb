@@ -1,6 +1,12 @@
-<%= form_with(model: post, class: "admin-post-form") do |form| %>
+<% admin_form = admin_post_view? %>
+<% prefix = admin_form ? "admin" : "post-editor" %>
+
+<% form_url = post.persisted? ? post_path(post, from: ("admin" if admin_form)) : posts_path(from: ("admin" if admin_form)) %>
+
+<%= form_with(model: post, url: form_url, class: admin_form ? "admin-post-form" : "post-editor-form") do |form| %>
+
   <% if post.errors.any? %>
-    <div class="admin-form-errors">
+    <div class="<%= prefix %>-form-errors">
       <p>Проверь данные:</p>
 
       <ul>
@@ -11,37 +17,88 @@
     </div>
   <% end %>
 
-  <div class="admin-form-field">
+  <div class="<%= prefix %>-form-field">
     <%= form.label :title, "Заголовок" %>
+
     <%= form.text_field :title,
-        placeholder: "О чем хочешь рассказать?",
-        required: true %>
+          placeholder: "О чём хочешь рассказать?",
+          required: true %>
   </div>
 
-  <div class="admin-form-field">
+  <div class="<%= prefix %>-form-field">
     <%= form.label :body, "Текст публикации" %>
+
     <%= form.text_area :body,
-        placeholder: "Расскажи свою историю...",
-        rows: 5,
-        required: true %>
+          placeholder: "Расскажи свою историю...",
+          rows: 5,
+          required: true %>
   </div>
 
-  <div class="admin-form-field">
-    <%= form.label :image, "Добавить обложку" %>
-    <div class="admin-image-upload">
-      <%= form.file_field :image, accept: "image/jpeg,image/png,image/webp" %>
+  <div class="<%= prefix %>-form-field">
+    <label>Категории публикации</label>
 
-      <% if post.persisted? && post.image.attached? %>
-        <%= image_tag post.image, class: "admin-image-preview" %>
+    <p>Выбери подходящие категории</p>
+
+    <div class="category-chips">
+      <%= form.collection_check_boxes :category_list,
+            Post::CATEGORIES, :to_s, :to_s do |category| %>
+
+        <%= category.label(class: "category-chip") do %>
+          <%= category.check_box %>
+          <span><%= category.text %></span>
+        <% end %>
+
       <% end %>
     </div>
   </div>
 
-  <div class="admin-form-actions">
-    <%= form.submit "Сохранить", class: "admin-save-button" %>
+  <div class="<%= prefix %>-form-field">
+    <label>
+      <%= admin_form ? "Мероприятия в подборке" : "Создать подборку" %>
+    </label>
+
+    <p>При желании добавь мероприятия к публикации</p>
+
+    <div class="event-options">
+      <%= form.collection_check_boxes :event_ids,
+            @available_events,
+            :id,
+            ->(event) { "#{event.title} — #{event.city}, #{event.date.strftime('%d.%m.%Y')}" } do |event| %>
+
+        <%= event.label(class: "event-option") do %>
+          <%= event.check_box %>
+          <span><%= event.text %></span>
+        <% end %>
+
+      <% end %>
+    </div>
+  </div>
+
+  <div class="<%= prefix %>-form-field">
+    <%= form.label :image, "Добавить обложку" %>
+
+    <div class="<%= prefix %>-image-upload">
+      <%= form.file_field :image,
+            accept: "image/jpeg,image/png,image/webp" %>
+
+      <% unless admin_form %>
+        <p>JPG, PNG или WebP</p>
+      <% end %>
+
+      <% if post.persisted? && post.image.attached? %>
+        <%= image_tag post.image,
+              class: "#{prefix}-image-preview" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="<%= prefix %>-form-actions">
+    <%= form.submit "Сохранить",
+          class: "#{prefix}-save-button" %>
 
     <%= link_to "Назад к постам",
-        current_user.admin? ? admin_posts_path : mine_posts_path,
-        class: "admin-back-button" %>
+          admin_form ? admin_posts_path : mine_posts_path,
+          class: "#{prefix}-back-button" %>
   </div>
+
 <% end %>

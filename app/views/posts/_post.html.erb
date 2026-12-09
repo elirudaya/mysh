@@ -1,17 +1,48 @@
-<div id="<%= dom_id post %>">
-  <div>
-    <strong>User:</strong>
-    <%= post.user.email %>
+<article id="<%= dom_id post %>" class="feed-card">
+
+  <%= render "posts/categories", post: post %>
+
+  <% if post.image.attached? %>
+    <%= link_to post_path(post) do %>
+      <%= image_tag post.image,
+            class: "feed-card-image",
+            alt: post.title %>
+    <% end %>
+  <% end %>
+
+  <h2>
+    <%= link_to post.title, post_path(post) %>
+  </h2>
+
+  <p class="feed-card-description">
+    <%= truncate(post.body, length: 180) %>
+  </p>
+
+  <% if post.events.any? %>
+    <%= link_to "Мероприятий в подборке: #{post.events.size}",
+          post_path(post),
+          class: "feed-events-link" %>
+  <% end %>
+
+  <div class="feed-card-bottom">
+    <p class="feed-card-meta">
+      <%= post.user.profile&.name.presence || "Автор" %>
+      ·
+      <%= post.created_at.strftime("%d.%m.%Y") %>
+    </p>
+
+    <div class="feed-card-actions">
+      <% if post.user_id == current_user.id %>
+        <%= link_to "Редактировать",
+              edit_post_path(post),
+              class: "feed-edit-link" %>
+      <% end %>
+
+      <% unless @my_posts %>
+        <%= render "collections/save_to_collection",
+              collectable: post, from: "feed" %>
+      <% end %>
+    </div>
   </div>
 
-  <div>
-    <strong>Title:</strong>
-    <%= post.title %>
-  </div>
-
-  <div>
-    <strong>Body:</strong>
-    <%= post.body %>
-  </div>
-
-</div>
+</article>

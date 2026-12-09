@@ -17,6 +17,10 @@
       <% unless controller_name == "welcome" %>
         <h4>Навигация</h4>
         <%= link_to "О проекте", home_path %>
+        <% if user_signed_in? %>
+          <%= link_to "Лента", posts_path %>
+          <%= link_to "Мероприятия", events_path %>
+        <% end %>
       <% end %>
     </div>
 

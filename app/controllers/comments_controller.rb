@@ -11,9 +11,11 @@ class CommentsController < ApplicationController
     @comment.user = current_user
 
     if @comment.save
-      redirect_to @post, notice: "Комментарий добавлен"
+      redirect_to post_path(@post, from: ("admin" if admin_post_view?)),
+                  notice: "Комментарий добавлен"
     else
-      redirect_to @post, alert: "Напиши текст для комментария"
+      redirect_to post_path(@post, from: ("admin" if admin_post_view?)),
+                  alert: "Напиши текст для комментария"
     end
   end
 
@@ -27,7 +29,8 @@ class CommentsController < ApplicationController
     authorize! :read, @post
 
     if @comment.update(comment_params)
-      redirect_to @post, notice: "Комментарий изменен"
+      redirect_to post_path(@post, from: ("admin" if admin_post_view?)),
+                  notice: "Комментарий изменен"
     else
       render :edit, status: :unprocessable_content
     end
@@ -39,7 +42,7 @@ class CommentsController < ApplicationController
 
     @comment.destroy!
 
-    redirect_to @post,
+    redirect_to post_path(@post, from: ("admin" if admin_post_view?)),
                 notice: "Комментарий был удален",
                 status: :see_other
   end

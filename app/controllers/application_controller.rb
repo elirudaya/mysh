@@ -13,4 +13,12 @@ class ApplicationController < ActionController::Base
   rescue_from CanCan::AccessDenied do |exception|
     redirect_to root_path, alert: "У вас нет доступа к этой странице"
   end
+
+  helper_method :admin_post_view?
+
+  private
+
+  def admin_post_view?
+    current_user&.admin? && params[:from] == "admin"
+  end
 end

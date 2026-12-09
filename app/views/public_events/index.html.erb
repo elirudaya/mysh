@@ -1,0 +1,51 @@
+<% content_for :title, @my_events ? "Мои мероприятия — между" : "Мероприятия — между" %>
+
+<main class="feed-page events-page">
+  <section class="feed-hero">
+    <div class="feed-inner feed-hero-inner events-catalog-header">
+
+      <nav class="feed-tabs">
+        <%= link_to "Мероприятия",
+              events_path,
+              class: "feed-tab #{'active' unless @my_events}" %>
+
+        <%= link_to "Мои мероприятия",
+              events_path(tab: "mine"),
+              class: "feed-tab #{'active' if @my_events}" %>
+      </nav>
+
+      <%= link_to "Создать мероприятие",
+            new_event_path,
+            class: "feed-create-button" %>
+
+    </div>
+  </section>
+
+  <div class="feed-inner feed-content">
+    <nav class="category-chips feed-filters">
+
+      <%= link_to "Все",
+            events_path(period: "all", tab: (@my_events ? "mine" : nil)),
+            class: "category-chip #{'active' if @period == 'all'}" %>
+
+      <% unless @my_events %>
+        <%= link_to "Ближайшие",
+              events_path(period: "upcoming"),
+              class: "category-chip #{'active' if @period == 'upcoming'}" %>
+      <% end %>
+
+      <%= link_to "Прошедшие",
+            events_path(period: "past", tab: (@my_events ? "mine" : nil)),
+            class: "category-chip #{'active' if @period == 'past'}" %>
+
+    </nav>
+
+    <div class="feed-grid">
+      <% if @events.any? %>
+        <%= render partial: "public_events/event", collection: @events %>
+      <% else %>
+        <p class="feed-empty">Пока нет мероприятий</p>
+      <% end %>
+    </div>
+  </div>
+</main>

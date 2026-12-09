@@ -5,18 +5,85 @@
     </div>
 
     <div class="site-menu-center">
-      <%= link_to "О проекте", home_path %>
+      <%= link_to "О проекте", home_path,
+            class: ("active" if controller_name == "home") %>
+
+      <% if user_signed_in? %>
+        <%= link_to "Лента", posts_path,
+              class: ("active" if %w[posts comments].include?(controller_name)) %>
+
+        <%= link_to "Мероприятия", events_path,
+              class: ("active" if controller_name == "public_events") %>
+      <% end %>
     </div>
 
     <div class="site-menu-right">
-      <% if user_signed_in? && current_user.admin? %>
-        <%= link_to "Управление", admin_path, class: "site-admin-link" %>
+      <% if user_signed_in? %>
+        <% if current_user.profile %>
+          <%= link_to "Профиль", profile_path(current_user.profile),
+                class: ("active" if %w[profiles collections registrations].include?(controller_name)) %>
+        <% end %>
+
+        <% if current_user.admin? %>
+          <%= link_to "Управление", admin_path,
+                class: "site-admin-link" %>
+        <% end %>
 
         <%= button_to "Выйти",
               destroy_user_session_path,
               method: :delete,
               class: "site-logout" %>
+      <% else %>
+        <%= link_to "Войти", new_user_session_path %>
       <% end %>
     </div>
   </nav>
+
+  <details class="site-mobile-menu">
+    <summary class="site-mobile-header" aria-label="Меню">
+      <span class="site-logo">между</span>
+
+      <span class="site-burger" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </summary>
+
+    <div class="site-mobile-panel">
+      <nav class="site-mobile-links">
+        <%= link_to "О проекте", home_path,
+              class: ("active" if controller_name == "home") %>
+
+        <% if user_signed_in? %>
+          <%= link_to "Лента", posts_path,
+                class: ("active" if %w[posts comments].include?(controller_name)) %>
+
+          <%= link_to "Мероприятия", events_path,
+                class: ("active" if controller_name == "public_events") %>
+        <% end %>
+      </nav>
+
+      <div class="site-mobile-account">
+        <% if user_signed_in? %>
+          <% if current_user.profile %>
+            <%= link_to "Профиль", profile_path(current_user.profile),
+                  class: ("active" if %w[profiles collections registrations].include?(controller_name)) %>
+          <% end %>
+
+          <% if current_user.admin? %>
+            <%= link_to "Управление", admin_path,
+                  class: "site-admin-link" %>
+          <% end %>
+
+          <%= button_to "Выйти",
+                destroy_user_session_path,
+                method: :delete,
+                class: "site-logout" %>
+        <% else %>
+          <%= link_to "Войти", new_user_session_path %>
+        <% end %>
+      </div>
+    </div>
+  </details>
 </header>

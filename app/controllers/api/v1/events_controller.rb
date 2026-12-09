@@ -1,6 +1,6 @@
 class Api::V1::EventsController < ApplicationController
   def index
-    @events = Event.order(:date)
+    @events = Event.future.order(:date)
   end
 
   def upcoming

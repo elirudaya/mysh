@@ -1,4 +1,4 @@
-<% if current_user.admin? %>
+<% if admin_post_view? %>
   <div class="admin-content-inner">
     <h1 class="admin-page-title">
       <%= image_tag "admin-panel.svg", class: "admin-title-image", alt: "" %>
@@ -12,6 +12,8 @@
         Автор: <%= @post.user.email %>
       </p>
 
+      <%= render "posts/categories", post: @post %>
+
       <% if @post.image.attached? %>
         <%= image_tag @post.image, class: "admin-post-cover" %>
       <% end %>
@@ -20,10 +22,30 @@
         <%= simple_format(@post.body) %>
       </div>
 
+      <%= render "posts/events", post: @post %>
+      <%= render "collections/save_to_collection", collectable: @post, from: "admin_post" %>
+
+      <section class="comments">
+
+      <section class="comments">
+        <h2>Комментарии</h2>
+
+        <% if @post.comments.any? %>
+          <%= render partial: "comments/comment",
+              collection: @post.comments.order(:created_at) %>
+        <% else %>
+          <p>Пока нет комментариев</p>
+        <% end %>
+
+        <% if can?(:create, Comment) %>
+          <%= render "comments/form" %>
+        <% end %>
+    </section>
+
       <div class="admin-form-actions">
         <% if can?(:update, @post) %>
           <%= link_to "Редактировать",
-              edit_post_path(@post),
+              edit_post_path(@post, from: "admin"),
               class: "admin-save-button" %>
         <% end %>
 
@@ -42,28 +64,81 @@
     </section>
   </div>
 <% else %>
-  <h1><%= @post.title %></h1>
 
-  <p>
-    Автор: <%= @post.user.profile&.name.presence || "автор" %>
-  </p>
+  <% content_for :title, "#{@post.title} — между" %>
 
-  <% if @post.image.attached? %>
-    <%= image_tag @post.image, class: "admin-post-cover" %>
-  <% end %>
+  <main class="feed-page">
+    <section class="feed-hero">
+      <div class="feed-inner feed-hero-inner">
+        <%= link_to "← В ленту",
+              posts_path,
+              class: "feed-tab active" %>
+      </div>
+    </section>
 
-  <%= simple_format(@post.body) %>
+    <div class="post-detail">
 
-  <% if can?(:update, @post) %>
-    <p><%= link_to "Редактировать пост", edit_post_path(@post) %></p>
-  <% end %>
+      <%= render "posts/categories", post: @post %>
 
-  <% if can?(:destroy, @post) %>
-    <%= button_to "Удалить пост",
-        post_path(@post),
-        method: :delete,
-        data: { turbo_confirm: "Удалить этот пост?" } %>
-  <% end %>
+      <h1><%= @post.title %></h1>
 
-  <p><%= link_to "В ленту", posts_path %></p>
-<% end %>
+      <p class="post-detail-meta">
+        <%= @post.user.profile&.name.presence || "Автор" %>
+        ·
+        <%= @post.created_at.strftime("%d.%m.%Y") %>
+      </p>
+
+      <% if @post.image.attached? %>
+        <%= image_tag @post.image,
+              class: "post-detail-cover",
+              alt: @post.title %>
+      <% end %>
+
+      <div class="post-detail-body">
+        <%= simple_format(@post.body) %>
+      </div>
+
+      <%= render "posts/events", post: @post %>
+
+      <div class="feed-card-actions post-detail-actions">
+
+        <div class="post-detail-owner-actions">
+          <% if can?(:update, @post) %>
+            <%= link_to "Редактировать",
+                  post_path(@post, from: "admin"),
+                  class: "feed-edit-link" %>
+          <% end %>
+
+          <% if can?(:destroy, @post) %>
+            <%= button_to "Удалить пост",
+                  post_path(@post),
+                  method: :delete,
+                  data: { turbo_confirm: "Удалить этот пост?" },
+                  class: "post-detail-delete" %>
+          <% end %>
+        </div>
+
+        <%= render "collections/save_to_collection",
+              collectable: @post, from: "post" %>
+
+      </div>
+
+      <section class="comments post-detail-comments">
+        <h2>Комментарии</h2>
+
+        <% if @post.comments.any? %>
+          <%= render partial: "comments/comment",
+                collection: @post.comments.order(:created_at) %>
+        <% else %>
+          <p>Пока нет комментариев</p>
+        <% end %>
+
+        <% if can?(:create, Comment) %>
+          <%= render "comments/form" %>
+        <% end %>
+      </section>
+
+    </div>
+  </main>
+
+<% end %> 

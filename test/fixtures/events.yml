@@ -1,0 +1,17 @@
+one:
+  user: admin
+  title: Прогулка по городу
+  description: Знакомимся с городом
+  city: Минск
+  date: <%= 3.days.from_now %>
+  address: Центр города
+  capacity: 20
+
+two:
+  user: admin
+  title: Встреча участников сообщества
+  description: Знакомимся и общаемся
+  city: Хельсинки
+  date: <%= 3.days.ago %>
+  address: Центр города
+  capacity: 15

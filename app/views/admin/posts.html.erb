@@ -6,7 +6,7 @@
     </h1>
 
     <%= link_to "Добавить пост",
-        new_post_path,
+        new_post_path(from: "admin"),
         class: "admin-add-button" %>
   </div>
 
@@ -16,7 +16,7 @@
     <% if @posts.any? %>
       <% @posts.each do |post| %>
         <article class="admin-post">
-          <h2><%= link_to post.title, post_path(post) %></h2>
+          <h2><%= link_to post.title, post_path(post, from: "admin") %></h2>
 
           <p>Автор: <%= post.user.email %></p>
 
@@ -27,7 +27,7 @@
           <p><%= truncate(post.body, length: 250) %></p>
 
           <%= button_to "Удалить пост",
-              post_path(post),
+              post_path(post, from: "admin"),
               method: :delete,
               data: { turbo_confirm: "Удалить этот пост?" },
               class: "admin-delete-button" %>

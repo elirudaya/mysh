@@ -1,14 +1,45 @@
-<div class="admin-content-inner">
-  <div class="admin-create-header">
-    <h1 class="admin-page-title">
-      <%= image_tag "admin-panel.svg", class: "admin-title-image", alt: "" %>
-      Редактировать пост
-    </h1>
+<% if admin_post_view? %>
 
-    <p>Изменить публикацию</p>
+  <div class="admin-content-inner">
+    <div class="admin-create-header">
+      <h1 class="admin-page-title">
+        <%= image_tag "admin-panel.svg", class: "admin-title-image", alt: "" %>
+        Редактировать пост
+      </h1>
+
+      <p>Изменить публикацию</p>
+    </div>
+
+    <section class="admin-card admin-form-card">
+      <%= render "form", post: @post %>
+    </section>
   </div>
 
-  <section class="admin-card admin-form-card">
-    <%= render "form", post: @post %>
-  </section>
-</div>
+<% else %>
+
+  <% content_for :title, "Редактировать публикацию — между" %>
+
+  <main class="feed-page">
+    <section class="feed-hero">
+      <div class="feed-inner post-editor-header">
+        <h1>Редактирование публикации</h1>
+      </div>
+    </section>
+
+    <div class="post-editor-content">
+      <section class="post-editor-card">
+        <%= render "form", post: @post %>
+
+        <% if can?(:destroy, @post) %>
+          <div class="post-editor-delete">
+            <%= button_to "Удалить публикацию",
+                  post_path(@post),
+                  method: :delete,
+                  form: { data: { turbo_confirm: "Удалить публикацию?" } } %>
+          </div>
+        <% end %>
+      </section>
+    </div>
+  </main>
+
+<% end %>

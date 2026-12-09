@@ -1,0 +1,93 @@
+<% content_for :title, "#{@collection.title} — между" %>
+
+<main class="content-page">
+  <h1><%= @collection.title %></h1>
+
+  <p><%= @collection.description %></p>
+
+  <div class="content-filters">
+    <%= link_to "Все коллекции", collections_path %>
+
+    <% unless @collection.saved? %>
+      <%= link_to "Редактировать коллекцию",
+                  edit_collection_path(@collection) %>
+    <% end %>
+  </div>
+
+  <h2>Публикации</h2>
+
+  <div class="content-grid">
+    <% if @posts.any? %>
+
+      <% @posts.each do |post| %>
+        <article class="content-card">
+
+          <% if post.image.attached? %>
+            <%= image_tag post.image,
+                          class: "content-card-image" %>
+          <% end %>
+
+          <h2>
+            <%= link_to post.title, post_path(post) %>
+          </h2>
+
+          <%= render "posts/categories", post: post %>
+
+          <p><%= truncate(post.body, length: 180) %></p>
+
+          <% item = @collection.collection_items.find_by(collectable: post) %>
+
+          <%= button_to "Убрать из коллекции",
+                        collection_item_path(item),
+                        method: :delete,
+                        params: { from: "collection" } %>
+
+        </article>
+      <% end %>
+
+    <% else %>
+      <p>В этой коллекции пока нет публикаций</p>
+    <% end %>
+  </div>
+
+  <h2>Мероприятия</h2>
+
+  <div class="content-grid">
+    <% if @events.any? %>
+
+      <% @events.each do |event| %>
+        <article class="content-card">
+
+          <% if event.image.attached? %>
+            <%= image_tag event.image,
+                          class: "content-card-image" %>
+          <% end %>
+
+          <span class="event-status">
+            <%= event.status_label %>
+          </span>
+
+          <h2>
+            <%= link_to event.title, event_path(event) %>
+          </h2>
+
+          <p><%= event.city %></p>
+          <p><%= event.date.strftime("%d.%m.%Y %H:%M") %></p>
+
+          <p><%= truncate(event.description, length: 150) %></p>
+
+          <% item = @collection.collection_items.find_by(collectable: event) %>
+
+          <%= button_to "Убрать из коллекции",
+                        collection_item_path(item),
+                        method: :delete,
+                        params: { from: "collection" } %>
+
+        </article>
+      <% end %>
+
+    <% else %>
+      <p>В этой коллекции пока нет мероприятий</p>
+    <% end %>
+  </div>
+</main>

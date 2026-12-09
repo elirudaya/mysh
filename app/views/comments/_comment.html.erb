@@ -11,14 +11,14 @@
   <% if user_signed_in? && comment.user == current_user %>
     <p>
       <%= link_to "Редактировать",
-            edit_post_comment_path(comment.post, comment) %>
+            edit_post_comment_path(comment.post, comment, from: ("admin" if admin_post_view?)) %>
     </p>
   <% end %>
 
   <% if user_signed_in? && (comment.user == current_user || current_user.admin?) %>
 
     <%= button_to "Удалить комментарий",
-          post_comment_path(comment.post, comment),
+          post_comment_path(comment.post, comment, from: ("admin" if admin_post_view?)),
           method: :delete,
           data: { turbo_confirm: "Удалить комментарий?" } %>
 

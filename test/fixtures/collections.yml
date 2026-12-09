@@ -1,0 +1,12 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  title: Сохраненные
+  collection_type: saved
+
+two:
+  user: two
+  title: Моя коллекция
+  description: Полезные публикации
+  collection_type: custom

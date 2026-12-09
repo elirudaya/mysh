@@ -7,6 +7,8 @@ json.extract! event,
   :address,
   :capacity
 
+  json.status_label event.status_label
+
 if event.image.attached?
   json.image_url rails_blob_url(event.image)
 else

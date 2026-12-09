@@ -1,0 +1,38 @@
+<% content_for :title, "Приглашение — между" %>
+
+<main class="content-page">
+  <h1>Добро пожаловать в «между»</h1>
+
+  <p>Тебя пригласили стать частью нашего сообщества.</p>
+
+  <p>Электронная почта: <%= @invite.email %></p>
+
+  <%= form_with url: create_user_path,
+                class: "admin-post-form" do |form| %>
+
+    <%= form.hidden_field :token, value: @invite.token %>
+
+    <div class="admin-form-field">
+      <%= form.label :password, "Придумай пароль" %>
+
+      <%= form.password_field :password,
+            autocomplete: "new-password",
+            minlength: User.password_length.min,
+            required: true %>
+    </div>
+
+    <div class="admin-form-field">
+      <%= form.label :password_confirmation, "Повтори пароль" %>
+
+      <%= form.password_field :password_confirmation,
+            autocomplete: "new-password",
+            required: true %>
+    </div>
+
+    <div class="admin-form-actions">
+      <%= form.submit "Зарегистрироваться",
+            class: "admin-save-button" %>
+    </div>
+
+  <% end %>
+</main>

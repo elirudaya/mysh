@@ -1,0 +1,126 @@
+.events-page .event-card-status {
+  margin-bottom: 16px;
+}
+
+.events-page .event-status {
+  display: inline-block;
+  padding: 5px 12px;
+
+  border-radius: 100px;
+  background: #dcf343;
+  color: #000;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.event-card-meta {
+  margin: 0 0 10px;
+
+  color: #707070;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.event-detail-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+
+  padding: 24px;
+  margin-bottom: 30px;
+
+  border: 1px solid #dedede;
+  border-radius: 8px;
+}
+
+.event-detail-info span {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #707070;
+  font-size: 12px;
+}
+
+.event-detail-info p {
+  margin: 0;
+
+  color: #000;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.events-page .post-editor-form-field input[type='datetime-local'],
+.events-page .post-editor-form-field input[type='number'] {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+
+  border: 1px solid #dedede;
+  border-radius: 6px;
+
+  background: #fff;
+  color: #000;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.events-page .post-editor-form-field input[type='datetime-local']:focus,
+.events-page .post-editor-form-field input[type='number']:focus {
+  outline: 1px solid #51a2f8;
+  border-color: #51a2f8;
+}
+
+@media (max-width: 700px) {
+  .events-page .events-catalog-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .events-page .feed-tabs {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .events-page .feed-tabs .feed-tab {
+    font-size: 16px;
+  }
+
+  .events-page .event-card-status {
+    margin-bottom: 12px;
+  }
+
+  .events-page .event-status {
+    font-size: 11px;
+  }
+
+  .event-card-meta {
+    font-size: 12px;
+  }
+
+  .event-detail-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+
+  .event-detail-info span {
+    font-size: 11px;
+  }
+
+  .event-detail-info p {
+    font-size: 16px;
+  }
+
+  .events-page .post-editor-form-field input[type='datetime-local'],
+  .events-page .post-editor-form-field input[type='number'] {
+    padding: 12px;
+    font-size: 16px;
+  }
+}

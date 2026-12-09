@@ -8,17 +8,27 @@ class Ability
 
     return unless user.persisted?
 
-    can :read, Post
+    can :read, Post, status: "approved"
+    can :read, Post, user_id: user.id
+
     can :create, Post
     can [ :update, :destroy ], Post, user_id: user.id
 
-    can :read, Profile
+    can :read, Event
+    can :create, Event
+    can [ :update, :destroy ], Event, user_id: user.id
+
+    can :read, Profile, user_id: user.id
     can :update, Profile, user_id: user.id
+
+    can :manage, Collection, user_id: user.id
 
     can :create, Comment
     can [ :update, :destroy ], Comment, user_id: user.id
 
     if user.admin?
+      can :read, Post
+      can :read, Profile
       can :destroy, Post
       can :destroy, Comment
     end

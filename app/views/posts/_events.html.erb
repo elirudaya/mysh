@@ -1,0 +1,27 @@
+<% if post.events.any? %>
+  <section class="post-events">
+    <h2>Мероприятия в подборке</h2>
+
+    <div class="post-events-list">
+      <% post.events.order(:date).each do |event| %>
+        <%= link_to event_path(event), class: "post-event-card" do %>
+
+          <% if event.image.attached? %>
+            <%= image_tag event.image, class: "post-event-image" %>
+          <% end %>
+
+          <div class="post-event-info">
+            <h3><%= event.title %></h3>
+            <p><%= event.city %></p>
+            <p><%= event.date.strftime("%d.%m.%Y %H:%M") %></p>
+
+            <span class="event-status">
+              <%= event.status_label %>
+            </span>
+          </div>
+
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

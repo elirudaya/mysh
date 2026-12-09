@@ -1,21 +1,45 @@
-<p style="color: green"><%= notice %></p>
-<% content_for :title, "Лента" %>
+<% content_for :title, @my_posts ? "Мои посты — между" : "Лента — между" %>
 
-<h1>Лента</h1>
+<main class="feed-page">
+  <section class="feed-hero">
+    <div class="feed-inner feed-hero-inner">
+        <nav class="feed-tabs">
+          <%= link_to "Лента",
+                posts_path,
+                class: "feed-tab #{'active' unless @my_posts}" %>
 
-<p><%= link_to "Написать пост", new_post_path %></p>
-<p><%= link_to "Мои посты", mine_posts_path %></p>
+          <%= link_to "Мои посты",
+                mine_posts_path,
+                class: "feed-tab #{'active' if @my_posts}" %>
+        </nav>
 
-<h2>Публикации</h2>
+      <%= link_to "Создать публикацию",
+            new_post_path,
+            class: "feed-create-button" %>
+    </div>
+  </section>
 
-<div id="posts">
-  <% if @posts.any? %>
-    <% @posts.each do |post| %>
-      <%= render post %>
-      <p><%= link_to "Читать пост", post_path(post) %></p>
-      <hr>
-    <% end %>
-  <% else %>
-    <p>Пока нет публикаций</p>
-  <% end %>
-</div>
+  <div class="feed-inner feed-content">
+    <nav class="category-chips feed-filters">
+      <%= link_to "Все",
+            @my_posts ? mine_posts_path : posts_path,
+            class: "category-chip #{'active' if @category.blank?}" %>
+
+      <% Post::CATEGORIES.each do |category| %>
+        <%= link_to category,
+              @my_posts ? mine_posts_path(category: category) : posts_path(category: category),
+              class: "category-chip #{'active' if @category == category}" %>
+      <% end %>
+    </nav>
+
+    <div id="posts" class="feed-grid">
+      <% if @posts.any? %>
+        <%= render partial: "posts/post", collection: @posts %>
+      <% else %>
+        <p class="feed-empty">
+          Пока нет публикаций по выбранной категории
+        </p>
+      <% end %>
+    </div>
+  </div>
+</main>

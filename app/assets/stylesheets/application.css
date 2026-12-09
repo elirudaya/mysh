@@ -28,3 +28,163 @@ select {
 body {
   margin: 0;
 }
+
+/* категории */
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.category-chips .category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #999;
+  border-radius: 100px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.category-chip:hover {
+  border-color: #222;
+}
+
+.category-chips .category-chip.active,
+.category-chips .category-chip:has(input:checked) {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+
+.category-chip input[type='checkbox'] {
+  margin: 0;
+  accent-color: #555;
+}
+
+/* Выбор мероприятий при создании поста */
+
+.event-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 12px 0;
+}
+
+.event-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.event-option input[type='checkbox'] {
+  width: auto;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.event-option:has(input:checked) {
+  background: #f0f0f0;
+  border-color: #222;
+}
+
+/* Мероприятия внутри публикации */
+
+.post-events {
+  margin: 24px 0;
+}
+
+.post-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-event-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-event-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.post-event-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.post-event-info h3,
+.post-event-info p {
+  margin: 4px 0;
+}
+
+.post-events-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+/* Коллекции публикаций */
+
+.collection-dropdown {
+  margin: 12px 0;
+}
+
+.collection-dropdown summary {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #999;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.collection-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.collection-option {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collection-option.selected {
+  background: #222;
+  color: #fff;
+  border-color: #222;
+}

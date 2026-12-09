@@ -1,14 +1,37 @@
-<div class="admin-content-inner">
-  <div class="admin-create-header">
-    <h1 class="admin-page-title">
-      <%= image_tag "admin-panel.svg", class: "admin-title-image", alt: "" %>
-      Создать пост
-    </h1>
+<% if admin_post_view? %>
 
-    <p>Поделись опытом, который пригодится другим</p>
+  <div class="admin-content-inner">
+    <div class="admin-create-header">
+      <h1 class="admin-page-title">
+        <%= image_tag "admin-panel.svg", class: "admin-title-image", alt: "" %>
+        Создать пост
+      </h1>
+
+      <p>Поделись опытом, который пригодится другим</p>
+    </div>
+
+    <section class="admin-card admin-form-card">
+      <%= render "form", post: @post %>
+    </section>
   </div>
 
-  <section class="admin-card admin-form-card">
-    <%= render "form", post: @post %>
-  </section>
-</div>
+<% else %>
+
+  <% content_for :title, "Создать публикацию — между" %>
+
+  <main class="feed-page">
+    <section class="feed-hero">
+      <div class="feed-inner post-editor-header">
+        <h1>Создать публикацию</h1>
+        <p>Поделись опытом, который пригодится другим</p>
+      </div>
+    </section>
+
+    <div class="post-editor-content">
+      <section class="post-editor-card">
+        <%= render "form", post: @post %>
+      </section>
+    </div>
+  </main>
+
+<% end %>

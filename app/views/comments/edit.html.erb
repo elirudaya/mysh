@@ -1,7 +1,8 @@
 <h1>Редактировать комментарий</h1>
 
 <%= form_with(
-      model: [@post, @comment]
+      model: [@post, @comment],
+      url: post_comment_path(@post, @comment, from: ("admin" if admin_post_view?))
     ) do |form| %>
 
   <% if @comment.errors.any? %>
@@ -26,5 +27,5 @@
 <% end %>
 
 <p>
-  <%= link_to "Вернуться к посту", post_path(@post) %>
+  <%= link_to "Вернуться к посту", post_path(@post, from: ("admin" if admin_post_view?)) %>
 </p>

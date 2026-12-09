@@ -1,0 +1,106 @@
+<%= content_for :title,
+      event.persisted? ? "Редактирование мероприятия — между" : "Создать мероприятие — между" %>
+
+<main class="feed-page events-page">
+  <section class="feed-hero">
+    <div class="feed-inner post-editor-header">
+      <h1>
+        <%= event.persisted? ? "Редактирование мероприятия" : "Создать мероприятие" %>
+      </h1>
+    </div>
+  </section>
+
+  <div class="post-editor-content">
+    <section class="post-editor-card">
+
+      <%= form_with model: event, class: "post-editor-form" do |form| %>
+
+        <% if event.errors.any? %>
+          <div class="post-editor-form-errors">
+            <p>Проверь данные:</p>
+
+            <ul>
+              <% event.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="post-editor-form-field">
+          <%= form.label :title, "Название" %>
+          <%= form.text_field :title,
+                placeholder: "Название мероприятия",
+                required: true %>
+        </div>
+
+        <div class="post-editor-form-field">
+          <%= form.label :description, "Описание" %>
+          <%= form.text_area :description,
+                placeholder: "Расскажи о предстоящей встрече",
+                rows: 5,
+                required: true %>
+        </div>
+
+        <div class="post-editor-form-field">
+          <%= form.label :date, "Дата и время" %>
+          <%= form.datetime_local_field :date, required: true %>
+        </div>
+
+        <div class="post-editor-form-field">
+          <%= form.label :city, "Город" %>
+          <%= form.text_field :city,
+                placeholder: "Укажи город",
+                required: true %>
+        </div>
+
+        <div class="post-editor-form-field">
+          <%= form.label :address, "Адрес" %>
+          <%= form.text_field :address,
+                placeholder: "Место проведения" %>
+        </div>
+
+        <div class="post-editor-form-field">
+          <%= form.label :capacity, "Количество мест" %>
+          <%= form.number_field :capacity, min: 1 %>
+        </div>
+
+        <div class="post-editor-form-field">
+          <%= form.label :image, "Добавить обложку" %>
+
+          <div class="post-editor-image-upload">
+            <%= form.file_field :image,
+                  accept: "image/jpeg,image/png,image/webp" %>
+
+            <p>JPG, PNG или WebP</p>
+
+            <% if event.image.attached? && event.persisted? %>
+              <%= image_tag event.image,
+                    class: "post-editor-image-preview" %>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="post-editor-form-actions">
+          <%= form.submit "Сохранить",
+                class: "post-editor-save-button" %>
+
+          <%= link_to "Назад к мероприятиям",
+                events_path,
+                class: "post-editor-back-button" %>
+        </div>
+
+      <% end %>
+
+      <% if event.persisted? && can?(:destroy, event) %>
+        <div class="post-editor-delete">
+          <%= button_to "Удалить мероприятие",
+                event_path(event),
+                method: :delete,
+                form: { data: { turbo_confirm: "Удалить мероприятие?" } } %>
+        </div>
+      <% end %>
+
+    </section>
+  </div>
+</main>

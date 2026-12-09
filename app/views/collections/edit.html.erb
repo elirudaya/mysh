@@ -1,0 +1,13 @@
+<main class="content-page">
+  <h1>Редактировать коллекцию</h1>
+
+  <%= render "form", collection: @collection %>
+
+  <% unless @collection.saved? %>
+    <%= button_to "Удалить коллекцию",
+                  collection_path(@collection),
+                  method: :delete,
+                  data: { turbo_confirm: "Удалить эту коллекцию?" },
+                  class: "admin-delete-button" %>
+  <% end %>
+</main>

@@ -24,7 +24,32 @@ Rails.application.routes.draw do
 
   resources :profiles, only: [ :show, :edit, :update ]
 
+  resources :collections
+  resources :collection_items, only: [ :create, :destroy ]
+
   devise_for :users
+
+  devise_scope :user do
+    get "users/edit",
+        to: "devise/registrations#edit",
+        as: :edit_user_registration
+
+    put "users",
+        to: "devise/registrations#update",
+        as: :user_registration
+  end
+
+  get "invites/:token",
+      to: "invites#use",
+      as: :use_invite
+
+  post "invites/create_user",
+      to: "invites#create_user",
+      as: :create_user
+
+  patch "invites/:id",
+        to: "invites#update",
+        as: :invite
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -40,6 +65,7 @@ Rails.application.routes.draw do
   get "home", to: "home#index", as: :home
   root "welcome#index"
 
+  resources :events, controller: "public_events"
   scope "/admin", as: "admin" do
     resources :events
   end

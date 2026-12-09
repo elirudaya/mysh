@@ -1,0 +1,55 @@
+<section class="profile-invites">
+  <h2>Приглашения</h2>
+
+  <p>Пригласи друзей стать частью сообщества «между».</p>
+
+  <p>
+    Осталось приглашений:
+    <%= current_user.invites.left.count %>
+    из
+    <%= current_user.invites.count %>
+  </p>
+
+  <% current_user.invites.order(:id).each_with_index do |invite, index| %>
+
+    <div class="invite-card">
+
+      <h3>Приглашение №<%= index + 1 %></h3>
+
+      <% if invite.email.blank? %>
+
+        <p>Свободно</p>
+
+        <%= form_with model: invite do |form| %>
+
+          <%= form.email_field :email,
+                placeholder: "Почта друга",
+                required: true %>
+
+          <%= form.submit "Пригласить" %>
+
+        <% end %>
+
+      <% elsif invite.token.present? %>
+
+        <p><%= invite.email %></p>
+        <p>Ожидает регистрации</p>
+
+        <% if Rails.env.development? %>
+          <%= link_to "Ссылка для проверки приглашения",
+                use_invite_url(invite.token),
+                target: "_blank",
+                rel: "noopener" %>
+        <% end %>
+
+      <% else %>
+
+        <p><%= invite.email %></p>
+        <p>Приглашение использовано</p>
+
+      <% end %>
+
+    </div>
+
+  <% end %>
+</section>

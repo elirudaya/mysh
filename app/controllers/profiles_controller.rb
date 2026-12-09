@@ -8,6 +8,12 @@ class ProfilesController < ApplicationController
 
     if user_signed_in? && current_user == @profile.user
       @posts = @profile.user.posts.order(created_at: :desc)
+      @show_collections = params[:tab] == "collections"
+
+      if @show_collections
+        current_user.saved_collection
+        @collections = current_user.collections.order(:created_at)
+      end
     else
       @posts = @profile.user.posts.where(status: "approved").order(created_at: :desc)
     end

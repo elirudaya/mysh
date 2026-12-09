@@ -1,0 +1,73 @@
+<% content_for :title, "#{@event.title} — между" %>
+
+<main class="feed-page events-page">
+  <section class="feed-hero">
+    <div class="feed-inner feed-hero-inner">
+      <%= link_to "← К мероприятиям",
+            events_path,
+            class: "feed-tab active" %>
+    </div>
+  </section>
+
+  <article class="post-detail event-detail">
+
+    <div class="event-card-status">
+      <span class="event-status">
+        <%= @event.status_label %>
+      </span>
+    </div>
+
+    <h1><%= @event.title %></h1>
+
+    <% if @event.image.attached? %>
+      <%= image_tag @event.image,
+            class: "post-detail-cover",
+            alt: @event.title %>
+    <% end %>
+
+    <div class="event-detail-info">
+
+      <div>
+        <span>Город</span>
+        <p><%= @event.city %></p>
+      </div>
+
+      <div>
+        <span>Дата и время</span>
+        <p><%= @event.date.strftime("%d.%m.%Y, %H:%M") %></p>
+      </div>
+
+      <% if @event.address.present? %>
+        <div>
+          <span>Адрес</span>
+          <p><%= @event.address %></p>
+        </div>
+      <% end %>
+
+      <% if @event.capacity.present? %>
+        <div>
+          <span>Количество мест</span>
+          <p><%= @event.capacity %></p>
+        </div>
+      <% end %>
+
+    </div>
+
+    <div class="post-detail-body">
+      <%= simple_format(@event.description) %>
+    </div>
+
+    <div class="feed-card-actions post-detail-actions">
+
+      <% if can?(:update, @event) %>
+        <%= link_to "Редактировать",
+              edit_event_path(@event),
+              class: "feed-edit-link" %>
+      <% end %>
+
+      <%= render "collections/save_to_collection",
+            collectable: @event, from: "event" %>
+
+    </div>
+  </article>
+</main>
